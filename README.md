@@ -26,7 +26,7 @@ New players meet these six on a "Meet the suspects" screen before the practice c
 3. **Mark the innocent.** When the clues prove someone did not do it, tap **✗ MARK INNOCENT**. These are only your notes. If the clues don't prove it yet, the suspect says "Prove it!"
 4. **Guess the farter.** Tap **GUESS THE FARTER**. You get **one** guess per case.
 5. **See the verdict.** Find out if you were right, read the confession, and see who the whole subreddit blamed. A wrong guess shows **how to solve it**, step by step in plain words, and **why your pick was not the farter**.
-6. **Share it.** **POST MY VERDICT** adds a spoiler-free comment with your time and streak.
+6. **Share it.** **POST MY VERDICT** posts a spoiler-free result (time, clues used, streak) as a reply under the case's pinned **VERDICTS GO HERE** comment, so the main thread stays free for theories and banter.
 
 ### The week
 
@@ -47,6 +47,8 @@ Sniffer → Rookie Sniffer (1 day) → Detective (3) → Senior Sniffer (7) → 
 - **Puzzles from the date.** Each case is generated from its date, so every player gets the same case and no puzzle list is stored. The generator checks every possible world (who farted, who ate what) and keeps a case only if all the clues together leave exactly one answer, no single clue solves it, and the number of clues needed fits the day's difficulty. Each suspect is the farter exactly once every six days.
 - **Daily posts.** A scheduled job (`devvit.json` → `scheduler`) creates and pins each day's post and unpins yesterday's. Each post stores its own date, so old cases stay playable.
 - **Community data.** Redis stores one guess per player per case, the blame count per suspect, and each player's streak. Streak titles are set with user flair.
+- **Verdict comments.** Each case post gets one comment from the app, pinned at the top. Verdicts are posted by the player (after they press the button) as replies to it, following the Devvit Rules for score sharing.
+- **Devvit Journeys.** Every real case reports app ready, its start, each clue read, key actions and the win or loss (`src/client/lib/analytics.ts`), so completions and streaks can show in Reddit's Games tab.
 - **Art.** All six characters are drawn as SVG in code (`src/shared/art.ts`), with six moods each. There are no image files in the game.
 
 ## Project layout
